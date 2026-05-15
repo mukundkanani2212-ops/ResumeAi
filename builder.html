@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ResumeAI Builder – Fill in your details and see a live resume preview instantly." />
+  <title>Resume Builder – ResumeAI</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Builder Styles -->
+  <link rel="stylesheet" href="builder.css" />
+</head>
+<body>
+
+<!-- =============================================
+     TOP NAVBAR
+============================================= -->
+<nav class="builder-topbar d-flex align-items-center justify-content-between px-4">
+  <!-- Logo -->
+  <a href="index.html" class="brand d-flex align-items-center gap-2 text-decoration-none">
+    <div class="brand-icon"><i class="fa-solid fa-file-lines"></i></div>
+    <span class="brand-text">Resume<span class="brand-accent">AI</span></span>
+  </a>
+
+  <!-- Progress indicator -->
+  <div class="d-none d-md-flex align-items-center gap-2">
+    <span class="progress-label">Profile complete:</span>
+    <div class="progress builder-progress">
+      <div class="progress-bar" id="progressBar" role="progressbar" style="width:0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    </div>
+    <span class="progress-pct" id="progressPct">0%</span>
+  </div>
+
+  <!-- Top-right actions -->
+  <div class="d-flex align-items-center gap-2 flex-wrap">
+    <!-- Last saved indicator -->
+    <span class="last-saved-indicator d-none d-md-inline" id="lastSavedAt">Last saved: Never</span>
+    <!-- Clear / Reset -->
+    <button class="btn btn-sm btn-danger-outline" id="clearResumeBtn" title="Clear all resume data">
+      <i class="fa-solid fa-rotate-left me-1"></i><span class="d-none d-md-inline">Clear</span>
+    </button>
+    <!-- Dark / Light mode toggle -->
+    <button class="btn btn-sm btn-glass-sm" id="themeToggleBtn" title="Toggle light/dark mode" aria-label="Toggle dark/light mode">
+      <i class="fa-solid fa-sun me-1"></i>Light
+    </button>
+    <!-- Toggle live preview on mobile -->
+    <button class="btn btn-sm btn-glass-sm d-xl-none" id="togglePreviewBtn">
+      <i class="fa-solid fa-eye me-1"></i>Preview
+    </button>
+    <button class="btn btn-sm btn-glass-sm" id="previewBtn">
+      <i class="fa-solid fa-expand me-1"></i>Full Preview
+    </button>
+    <button class="btn btn-sm btn-glow-sm" id="downloadBtn" onclick="downloadPDF()">
+      <i class="fa-solid fa-download me-1"></i>Download PDF
+    </button>
+    <!-- Mobile sidebar toggle -->
+    <button class="btn btn-sm btn-glass-sm d-lg-none" id="sidebarToggle">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+
+<!-- =============================================
+     MAIN LAYOUT: Sidebar + Form + Live Preview
+============================================= -->
+<div class="builder-body">
+
+  <!-- ── SIDEBAR ───────────────────────────── -->
+  <aside class="builder-sidebar" id="builderSidebar">
+    <div class="sidebar-inner">
+      <p class="sidebar-heading">Sections</p>
+      <ul class="sidebar-nav" id="sidebarNav">
+        <li class="nav-item-s active" data-target="personal">
+          <i class="fa-solid fa-user"></i><span>Personal Info</span>
+          <span class="section-tick" id="tick-personal"><i class="fa-solid fa-circle-check"></i></span>
+        </li>
+        <li class="nav-item-s" data-target="objective">
+          <i class="fa-solid fa-bullseye"></i><span>Career Objective</span>
+          <span class="section-tick" id="tick-objective"><i class="fa-solid fa-circle-check"></i></span>
+        </li>
+        <li class="nav-item-s" data-target="education">
+          <i class="fa-solid fa-graduation-cap"></i><span>Education</span>
+          <span class="section-tick" id="tick-education"><i class="fa-solid fa-circle-check"></i></span>
+        </li>
+        <li class="nav-item-s" data-target="skills">
+          <i class="fa-solid fa-code"></i><span>Skills</span>
+          <span class="section-tick" id="tick-skills"><i class="fa-solid fa-circle-check"></i></span>
+        </li>
+        <li class="nav-item-s" data-target="experience">
+          <i class="fa-solid fa-briefcase"></i><span>Experience</span>
+          <span class="section-tick" id="tick-experience"><i class="fa-solid fa-circle-check"></i></span>
+        </li>
+        <li class="nav-item-s" data-target="projects">
+          <i class="fa-solid fa-diagram-project"></i><span>Projects</span>
+          <span class="section-tick" id="tick-projects"><i class="fa-solid fa-circle-check"></i></span>
+        </li>
+        <li class="nav-item-s" data-target="certifications">
+          <i class="fa-solid fa-certificate"></i><span>Certifications</span>
+          <span class="section-tick" id="tick-certifications"><i class="fa-solid fa-circle-check"></i></span>
+        </li>
+        <li class="nav-item-s" data-target="languages">
+          <i class="fa-solid fa-language"></i><span>Languages</span>
+          <span class="section-tick" id="tick-languages"><i class="fa-solid fa-circle-check"></i></span>
+        </li>
+      </ul>
+
+      <!-- Quick tips box -->
+      <div class="tip-box mt-4">
+        <div class="tip-icon"><i class="fa-solid fa-lightbulb"></i></div>
+        <p class="tip-text" id="tipText">Fill all sections to maximize your resume score!</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sidebar overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+  <!-- ── FORM AREA ─────────────────────────── -->
+  <main class="builder-main" id="builderMain">
+
+    <!-- SECTION 1: PERSONAL INFORMATION -->
+    <section class="form-section" id="section-personal">
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-icon-wrap icon-blue"><i class="fa-solid fa-user"></i></div>
+          <div>
+            <h4 class="section-title">Personal Information</h4>
+            <p class="section-desc">Your basic contact details visible at the top of your resume.</p>
+          </div>
+        </div>
+        <div class="section-card-body">
+          <!-- Profile photo upload -->
+          <div class="text-center mb-4">
+            <div class="avatar-upload-wrap" id="avatarWrap">
+              <img src="" alt="Profile Photo" id="avatarPreview" class="avatar-preview d-none" />
+              <div class="avatar-placeholder" id="avatarPlaceholder">
+                <i class="fa-solid fa-camera"></i>
+                <span>Upload Photo</span>
+              </div>
+              <input type="file" id="avatarInput" accept="image/*" class="d-none" />
+              <button class="avatar-remove d-none" id="avatarRemove"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-muted small mt-2">JPG or PNG · Max 2MB</p>
+          </div>
+
+          <form id="personalForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">First Name <span class="req">*</span></label>
+                <input type="text" class="form-control fc-custom" id="firstName" placeholder="e.g. John" required />
+                <div class="invalid-feedback">First name is required.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Last Name <span class="req">*</span></label>
+                <input type="text" class="form-control fc-custom" id="lastName" placeholder="e.g. Doe" required />
+                <div class="invalid-feedback">Last name is required.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Job Title <span class="req">*</span></label>
+                <input type="text" class="form-control fc-custom" id="jobTitle" placeholder="e.g. Frontend Developer" required />
+                <div class="invalid-feedback">Job title is required.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email <span class="req">*</span></label>
+                <input type="email" class="form-control fc-custom" id="email" placeholder="john@example.com" required />
+                <div class="invalid-feedback">Enter a valid email.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Phone</label>
+                <input type="tel" class="form-control fc-custom" id="phone" placeholder="+1 (555) 000-0000" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Location</label>
+                <input type="text" class="form-control fc-custom" id="location" placeholder="New York, USA" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">LinkedIn URL</label>
+                <div class="input-group">
+                  <span class="input-group-text ig-custom"><i class="fa-brands fa-linkedin-in"></i></span>
+                  <input type="url" class="form-control fc-custom" id="linkedin" placeholder="linkedin.com/in/johndoe" />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Portfolio / Website</label>
+                <div class="input-group">
+                  <span class="input-group-text ig-custom"><i class="fa-solid fa-globe"></i></span>
+                  <input type="url" class="form-control fc-custom" id="portfolio" placeholder="johndoe.dev" />
+                </div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-end mt-4">
+              <button type="button" class="btn btn-glow-sm px-4" onclick="saveSection('personal','personalForm')">Save &amp; Continue <i class="fa-solid fa-arrow-right ms-1"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 2: CAREER OBJECTIVE -->
+    <section class="form-section" id="section-objective">
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-icon-wrap icon-purple"><i class="fa-solid fa-bullseye"></i></div>
+          <div>
+            <h4 class="section-title">Career Objective</h4>
+            <p class="section-desc">A concise summary that highlights your goals and value proposition.</p>
+          </div>
+        </div>
+        <div class="section-card-body">
+          <form id="objectiveForm" novalidate>
+            <label class="form-label">Professional Summary <span class="req">*</span></label>
+            <textarea class="form-control fc-custom" id="objective" rows="5"
+              placeholder="e.g. Passionate software engineer with 3+ years of experience building scalable web applications..." required></textarea>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="char-count" id="objectiveCount">0 / 500 characters</span>
+              <button type="button" class="btn btn-sm btn-glass-sm" id="aiSuggestBtn" aria-label="Generate AI summary suggestion">
+                <i class="fa-solid fa-wand-magic-sparkles me-1"></i>AI Suggest
+              </button>
+            </div>
+            <div class="d-flex justify-content-end mt-4">
+              <button type="button" class="btn btn-glow-sm px-4" onclick="saveSection('objective','objectiveForm')">Save &amp; Continue <i class="fa-solid fa-arrow-right ms-1"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 3: EDUCATION -->
+    <section class="form-section" id="section-education">
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-icon-wrap icon-teal"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div>
+            <h4 class="section-title">Education</h4>
+            <p class="section-desc">Add your academic qualifications, most recent first.</p>
+          </div>
+        </div>
+        <div class="section-card-body">
+          <div id="educationList"></div>
+          <button type="button" class="btn btn-add-field w-100 mt-2" onclick="addEducation()">
+            <i class="fa-solid fa-plus me-2"></i>Add Education
+          </button>
+          <div class="d-flex justify-content-end mt-4">
+            <button type="button" class="btn btn-glow-sm px-4" onclick="saveSection('education',null)">Save &amp; Continue <i class="fa-solid fa-arrow-right ms-1"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 4: SKILLS -->
+    <section class="form-section" id="section-skills">
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-icon-wrap icon-orange"><i class="fa-solid fa-code"></i></div>
+          <div>
+            <h4 class="section-title">Skills</h4>
+            <p class="section-desc">Type a skill and press Enter or comma to add it as a tag.</p>
+          </div>
+        </div>
+        <div class="section-card-body">
+          <label class="form-label">Skills</label>
+          <div class="tag-input-wrap" id="tagWrap">
+            <div class="tags-container" id="tagsContainer"></div>
+            <input type="text" id="skillInput" class="tag-input" placeholder="Type a skill and press Enter..." />
+          </div>
+          <div class="mt-3">
+            <p class="form-label mb-2">Suggested Skills</p>
+            <div class="d-flex flex-wrap gap-2" id="suggestedSkills"></div>
+          </div>
+          <div class="d-flex justify-content-end mt-4">
+            <button type="button" class="btn btn-glow-sm px-4" onclick="saveSection('skills',null)">Save &amp; Continue <i class="fa-solid fa-arrow-right ms-1"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 5: EXPERIENCE -->
+    <section class="form-section" id="section-experience">
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-icon-wrap icon-pink"><i class="fa-solid fa-briefcase"></i></div>
+          <div>
+            <h4 class="section-title">Work Experience</h4>
+            <p class="section-desc">List your roles, most recent first. Include key responsibilities.</p>
+          </div>
+        </div>
+        <div class="section-card-body">
+          <div id="experienceList"></div>
+          <button type="button" class="btn btn-add-field w-100 mt-2" onclick="addExperience()">
+            <i class="fa-solid fa-plus me-2"></i>Add Experience
+          </button>
+          <div class="d-flex justify-content-end mt-4">
+            <button type="button" class="btn btn-glow-sm px-4" onclick="saveSection('experience',null)">Save &amp; Continue <i class="fa-solid fa-arrow-right ms-1"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 6: PROJECTS -->
+    <section class="form-section" id="section-projects">
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-icon-wrap icon-green"><i class="fa-solid fa-diagram-project"></i></div>
+          <div>
+            <h4 class="section-title">Projects</h4>
+            <p class="section-desc">Showcase your best personal or professional projects.</p>
+          </div>
+        </div>
+        <div class="section-card-body">
+          <div id="projectList"></div>
+          <button type="button" class="btn btn-add-field w-100 mt-2" onclick="addProject()">
+            <i class="fa-solid fa-plus me-2"></i>Add Project
+          </button>
+          <div class="d-flex justify-content-end mt-4">
+            <button type="button" class="btn btn-glow-sm px-4" onclick="saveSection('projects',null)">Save &amp; Continue <i class="fa-solid fa-arrow-right ms-1"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 7: CERTIFICATIONS -->
+    <section class="form-section" id="section-certifications">
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-icon-wrap icon-blue"><i class="fa-solid fa-certificate"></i></div>
+          <div>
+            <h4 class="section-title">Certifications</h4>
+            <p class="section-desc">Add professional certificates and online course completions.</p>
+          </div>
+        </div>
+        <div class="section-card-body">
+          <div id="certList"></div>
+          <button type="button" class="btn btn-add-field w-100 mt-2" onclick="addCert()">
+            <i class="fa-solid fa-plus me-2"></i>Add Certification
+          </button>
+          <div class="d-flex justify-content-end mt-4">
+            <button type="button" class="btn btn-glow-sm px-4" onclick="saveSection('certifications',null)">Save &amp; Continue <i class="fa-solid fa-arrow-right ms-1"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 8: LANGUAGES -->
+    <section class="form-section" id="section-languages">
+      <div class="section-card">
+        <div class="section-card-header">
+          <div class="section-icon-wrap icon-teal"><i class="fa-solid fa-language"></i></div>
+          <div>
+            <h4 class="section-title">Languages</h4>
+            <p class="section-desc">List languages you speak and your proficiency level.</p>
+          </div>
+        </div>
+        <div class="section-card-body">
+          <div id="languageList"></div>
+          <button type="button" class="btn btn-add-field w-100 mt-2" onclick="addLanguage()">
+            <i class="fa-solid fa-plus me-2"></i>Add Language
+          </button>
+          <div class="d-flex justify-content-end mt-4">
+            <button type="button" class="btn btn-glow-sm px-4" id="finishBtn">
+              <i class="fa-solid fa-check me-1"></i>Finish &amp; Generate Resume
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /.builder-main -->
+
+
+  <!-- ── LIVE PREVIEW PANEL ─────────────────── -->
+  <aside class="live-preview-panel" id="livePreviewPanel">
+
+    <!-- Panel top bar: dots + title + LIVE badge -->
+    <div class="lp-header">
+      <div class="d-flex align-items-center gap-2">
+        <span class="lp-dot dot-red"></span>
+        <span class="lp-dot dot-yellow"></span>
+        <span class="lp-dot dot-green"></span>
+      </div>
+      <span class="lp-title"><i class="fa-solid fa-eye me-2"></i>Live Preview</span>
+      <span class="lp-live-badge"><span class="live-pulse"></span>LIVE</span>
+    </div>
+
+    <!-- Template Switcher Bar -->
+    <div class="tpl-switcher-bar">
+      <span class="tpl-switcher-label">Template:</span>
+      <!-- Buttons injected by templates.js into #templateSwitcher -->
+      <div class="d-flex gap-2" id="templateSwitcher"></div>
+    </div>
+
+    <!-- Scrollable resume paper -->
+    <div class="lp-scroll-area">
+      <!-- templates.js renders all content into this element -->
+      <div class="resume-paper" id="resumePaper"></div>
+    </div>
+
+  </aside>
+
+</div><!-- /.builder-body -->
+
+
+<!-- =============================================
+     TOAST NOTIFICATION
+============================================= -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+  <div id="saveToast" class="toast align-items-center border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body" id="toastMsg">Section saved!</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<!-- =============================================
+     FULL PREVIEW MODAL
+============================================= -->
+<div class="modal fade" id="previewModal" tabindex="-1" aria-labelledby="previewModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content modal-custom">
+      <div class="modal-header modal-hdr">
+        <h5 class="modal-title" id="previewModalLabel"><i class="fa-solid fa-eye me-2"></i>Full Resume Preview</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-0">
+        <div class="resume-preview-wrap" id="resumePreviewWrap">
+          <!-- Cloned from live preview by JS -->
+        </div>
+      </div>
+      <div class="modal-footer modal-ftr">
+        <button type="button" class="btn btn-glass-sm" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-glow-sm" onclick="printResume()"><i class="fa-solid fa-print me-1"></i>Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Phase 4: LocalStorage Engine -->
+<script src="storage.js"></script>
+<!-- Phase 5: Resume Templates -->
+<script src="templates.js"></script>
+<!-- Phase 7: PDF Export Engine -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="export.js"></script>
+<!-- Phase 8: Smart AI Engine -->
+<script src="ai.js"></script>
+<!-- Builder JS -->
+<script src="builder.js"></script>
+<!-- Phase 6: Advanced UI Enhancements -->
+<script src="enhancements.js"></script>
+</body>
+</html>

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="ResumeAI – Build a professional resume in minutes using the power of artificial intelligence. Beautiful templates, instant results." />
+  <title>ResumeAI – Build Your Dream Resume with AI</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ========================================
+       NAVBAR
+       Sticky top navigation with glassmorphism
+  ======================================== -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-nav" id="mainNavbar">
+    <div class="container">
+      <!-- Brand / Logo -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <div class="brand-icon">
+          <i class="fa-solid fa-file-lines"></i>
+        </div>
+        <span class="brand-text">Resume<span class="brand-accent">AI</span></span>
+      </a>
+
+      <!-- Mobile Toggle Button -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+        aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Nav Links -->
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#templates">Templates</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#testimonials">Reviews</a></li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn btn-outline-light btn-sm px-4 nav-cta" href="builder.html">Get Started Free</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ========================================
+       HERO SECTION
+       Animated headline + CTA buttons
+  ======================================== -->
+  <section class="hero-section d-flex align-items-center" id="home">
+    <!-- Floating background orbs for depth -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="container position-relative">
+      <div class="row align-items-center min-vh-hero">
+
+        <!-- Left – Text Content -->
+        <div class="col-lg-6 hero-text" data-aos="fade-right">
+          <div class="badge-pill mb-4">
+            <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Powered by AI
+          </div>
+
+          <!-- Animated headline (words swap via JS) -->
+          <h1 class="hero-title mb-4">
+            Build a <span class="gradient-text" id="animatedWord">Stunning</span><br />
+            Resume in Minutes
+          </h1>
+
+          <p class="hero-subtitle mb-5">
+            Let our AI craft a job-winning resume tailored to your experience and target role.
+            Stand out from the crowd with beautiful, ATS-friendly templates.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="d-flex flex-wrap gap-3 hero-cta">
+            <a href="builder.html" class="btn btn-primary-glow btn-lg px-5" id="createResumeBtn">
+              <i class="fa-solid fa-pen-to-square me-2"></i>Create Resume
+            </a>
+            <a href="#templates" class="btn btn-glass btn-lg px-5" id="viewTemplatesBtn">
+              <i class="fa-solid fa-layer-group me-2"></i>View Templates
+            </a>
+          </div>
+
+          <!-- Social proof counters -->
+          <div class="d-flex flex-wrap gap-4 mt-5 stat-row">
+            <div class="stat-item">
+              <span class="stat-number" data-count="250000">0</span><span class="stat-number">+</span>
+              <div class="stat-label">Resumes Created</div>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" data-count="98">0</span><span class="stat-number">%</span>
+              <div class="stat-label">Success Rate</div>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" data-count="50">0</span><span class="stat-number">+</span>
+              <div class="stat-label">Templates</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right – Hero Mockup Card -->
+        <div class="col-lg-6 d-none d-lg-flex justify-content-center" data-aos="fade-left">
+          <div class="hero-mockup">
+            <div class="mockup-card glass-card p-4">
+              <div class="mockup-header mb-3 d-flex align-items-center gap-2">
+                <div class="dot dot-red"></div>
+                <div class="dot dot-yellow"></div>
+                <div class="dot dot-green"></div>
+                <span class="ms-2 small text-muted">resume_profile.pdf</span>
+              </div>
+              <div class="mockup-avatar mb-3 d-flex align-items-center gap-3">
+                <div class="avatar-circle">
+                  <i class="fa-solid fa-user"></i>
+                </div>
+                <div>
+                  <div class="skeleton-line w-140"></div>
+                  <div class="skeleton-line w-80 mt-1"></div>
+                </div>
+              </div>
+              <div class="mockup-section mb-3">
+                <div class="mockup-label">Experience</div>
+                <div class="skeleton-line w-full mt-1"></div>
+                <div class="skeleton-line w-90 mt-1"></div>
+                <div class="skeleton-line w-70 mt-1"></div>
+              </div>
+              <div class="mockup-section mb-3">
+                <div class="mockup-label">Skills</div>
+                <div class="d-flex flex-wrap gap-1 mt-2">
+                  <span class="skill-tag">Python</span>
+                  <span class="skill-tag">React</span>
+                  <span class="skill-tag">AI/ML</span>
+                  <span class="skill-tag">Node.js</span>
+                </div>
+              </div>
+              <!-- AI Suggestion floating badge -->
+              <div class="ai-badge">
+                <i class="fa-solid fa-robot me-1"></i> AI suggestion ready
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================
+       FEATURES SECTION
+       Six icon-driven feature cards
+  ======================================== -->
+  <section class="features-section py-6" id="features">
+    <div class="container">
+
+      <div class="section-header text-center mb-5">
+        <span class="section-tag">Why ResumeAI?</span>
+        <h2 class="section-title mt-2">Everything You Need to<br />Land Your Dream Job</h2>
+        <p class="section-subtitle mt-3">Powerful tools designed to make your job search effortless and effective.</p>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Feature Card 1 -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="feature-card glass-card p-4 h-100">
+            <div class="feature-icon-wrap icon-blue">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <h5 class="feature-title mt-4 mb-2">AI-Powered Writing</h5>
+            <p class="feature-desc">Our GPT-powered engine generates tailored bullet points and summaries that match
+              real job descriptions instantly.</p>
+          </div>
+        </div>
+
+        <!-- Feature Card 2 -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="feature-card glass-card p-4 h-100">
+            <div class="feature-icon-wrap icon-purple">
+              <i class="fa-solid fa-palette"></i>
+            </div>
+            <h5 class="feature-title mt-4 mb-2">Beautiful Templates</h5>
+            <p class="feature-desc">Choose from 50+ professionally designed, ATS-friendly resume templates for any
+              industry or career level.</p>
+          </div>
+        </div>
+
+        <!-- Feature Card 3 -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="feature-card glass-card p-4 h-100">
+            <div class="feature-icon-wrap icon-teal">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h5 class="feature-title mt-4 mb-2">ATS Optimizer</h5>
+            <p class="feature-desc">Score your resume against any job posting and get instant suggestions to beat
+              applicant tracking systems.</p>
+          </div>
+        </div>
+
+        <!-- Feature Card 4 -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="feature-card glass-card p-4 h-100">
+            <div class="feature-icon-wrap icon-orange">
+              <i class="fa-solid fa-file-export"></i>
+            </div>
+            <h5 class="feature-title mt-4 mb-2">One-Click Export</h5>
+            <p class="feature-desc">Download your polished resume as a PDF, Word document, or share a live link with
+              recruiters in seconds.</p>
+          </div>
+        </div>
+
+        <!-- Feature Card 5 -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="feature-card glass-card p-4 h-100">
+            <div class="feature-icon-wrap icon-pink">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h5 class="feature-title mt-4 mb-2">Resume Analytics</h5>
+            <p class="feature-desc">Track how many recruiters viewed your resume and which sections get the most
+              attention with live analytics.</p>
+          </div>
+        </div>
+
+        <!-- Feature Card 6 -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="feature-card glass-card p-4 h-100">
+            <div class="feature-icon-wrap icon-green">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h5 class="feature-title mt-4 mb-2">Instant Feedback</h5>
+            <p class="feature-desc">Receive real-time feedback on grammar, tone, and keyword density while you build,
+              not after you submit.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================
+       TEMPLATES SECTION
+       Preview cards of resume templates
+  ======================================== -->
+  <section class="templates-section py-6" id="templates">
+    <div class="container">
+
+      <div class="section-header text-center mb-5">
+        <span class="section-tag">Template Gallery</span>
+        <h2 class="section-title mt-2">Pick Your Perfect<br />Resume Style</h2>
+        <p class="section-subtitle mt-3">Every template is recruiter-approved and fully customizable.</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="d-flex justify-content-center gap-2 flex-wrap mb-5" id="templateFilters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="minimal">Minimal</button>
+        <button class="filter-btn" data-filter="modern">Modern</button>
+        <button class="filter-btn" data-filter="creative">Creative</button>
+      </div>
+
+      <div class="row g-4" id="templateGrid">
+
+        <!-- Template Card 1 -->
+        <div class="col-sm-6 col-lg-4 template-item" data-category="minimal">
+          <div class="template-card">
+            <div class="template-preview template-preview-1">
+              <div class="preview-header">
+                <div class="preview-name-line"></div>
+                <div class="preview-title-line"></div>
+              </div>
+              <div class="preview-body">
+                <div class="preview-line w-full"></div>
+                <div class="preview-line w-80"></div>
+                <div class="preview-line w-90"></div>
+                <div class="preview-line w-60 mt-2"></div>
+                <div class="preview-line w-full"></div>
+                <div class="preview-line w-70"></div>
+              </div>
+              <div class="template-overlay">
+                <a href="#" class="btn btn-light btn-sm px-4">Use Template</a>
+              </div>
+            </div>
+            <div class="template-info p-3">
+              <h6 class="mb-0">Clean Minimal</h6>
+              <span class="template-badge">Minimal</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Template Card 2 -->
+        <div class="col-sm-6 col-lg-4 template-item" data-category="modern">
+          <div class="template-card">
+            <div class="template-preview template-preview-2">
+              <div class="preview-sidebar">
+                <div class="sidebar-avatar"></div>
+                <div class="preview-line w-80 mt-2"></div>
+                <div class="preview-line w-60 mt-1"></div>
+              </div>
+              <div class="preview-body-split">
+                <div class="preview-line w-full"></div>
+                <div class="preview-line w-90"></div>
+                <div class="preview-line w-70 mt-2"></div>
+                <div class="preview-line w-full"></div>
+                <div class="preview-line w-80"></div>
+              </div>
+              <div class="template-overlay">
+                <a href="#" class="btn btn-light btn-sm px-4">Use Template</a>
+              </div>
+            </div>
+            <div class="template-info p-3">
+              <h6 class="mb-0">Pro Sidebar</h6>
+              <span class="template-badge badge-modern">Modern</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Template Card 3 -->
+        <div class="col-sm-6 col-lg-4 template-item" data-category="creative">
+          <div class="template-card">
+            <div class="template-preview template-preview-3">
+              <div class="preview-creative-header">
+                <div class="preview-line w-70"></div>
+                <div class="preview-line w-50 mt-1"></div>
+              </div>
+              <div class="preview-body mt-2">
+                <div class="preview-line w-full"></div>
+                <div class="preview-line w-80"></div>
+                <div class="preview-line w-95 mt-2"></div>
+                <div class="preview-line w-65"></div>
+                <div class="preview-line w-full mt-2"></div>
+              </div>
+              <div class="template-overlay">
+                <a href="#" class="btn btn-light btn-sm px-4">Use Template</a>
+              </div>
+            </div>
+            <div class="template-info p-3">
+              <h6 class="mb-0">Creative Edge</h6>
+              <span class="template-badge badge-creative">Creative</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Template Card 4 -->
+        <div class="col-sm-6 col-lg-4 template-item" data-category="minimal">
+          <div class="template-card">
+            <div class="template-preview template-preview-4">
+              <div class="preview-header">
+                <div class="preview-name-line" style="background: #6366f1;"></div>
+                <div class="preview-title-line"></div>
+              </div>
+              <div class="preview-body">
+                <div class="preview-line w-full"></div>
+                <div class="preview-line w-85"></div>
+                <div class="preview-line w-70 mt-2"></div>
+                <div class="preview-line w-full"></div>
+                <div class="preview-line w-60"></div>
+              </div>
+              <div class="template-overlay">
+                <a href="#" class="btn btn-light btn-sm px-4">Use Template</a>
+              </div>
+            </div>
+            <div class="template-info p-3">
+              <h6 class="mb-0">Elegant Simple</h6>
+              <span class="template-badge">Minimal</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Template Card 5 -->
+        <div class="col-sm-6 col-lg-4 template-item" data-category="modern">
+          <div class="template-card">
+            <div class="template-preview template-preview-5">
+              <div class="preview-banner"></div>
+              <div class="preview-body mt-2">
+                <div class="preview-line w-full"></div>
+                <div class="preview-line w-80"></div>
+                <div class="preview-line w-90 mt-2"></div>
+                <div class="preview-line w-full"></div>
+                <div class="preview-line w-75"></div>
+              </div>
+              <div class="template-overlay">
+                <a href="#" class="btn btn-light btn-sm px-4">Use Template</a>
+              </div>
+            </div>
+            <div class="template-info p-3">
+              <h6 class="mb-0">Executive Bold</h6>
+              <span class="template-badge badge-modern">Modern</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Template Card 6 -->
+        <div class="col-sm-6 col-lg-4 template-item" data-category="creative">
+          <div class="template-card">
+            <div class="template-preview template-preview-6">
+              <div class="preview-colorblock"></div>
+              <div class="preview-body">
+                <div class="preview-line w-full"></div>
+                <div class="preview-line w-70"></div>
+                <div class="preview-line w-full mt-2"></div>
+                <div class="preview-line w-85"></div>
+                <div class="preview-line w-60"></div>
+              </div>
+              <div class="template-overlay">
+                <a href="#" class="btn btn-light btn-sm px-4">Use Template</a>
+              </div>
+            </div>
+            <div class="template-info p-3">
+              <h6 class="mb-0">Color Pop</h6>
+              <span class="template-badge badge-creative">Creative</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="builder.html" class="btn btn-primary-glow btn-lg px-5">
+          <i class="fa-solid fa-grid-2 me-2"></i>Browse All 50+ Templates
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================
+       TESTIMONIALS SECTION
+       User review cards with star ratings
+  ======================================== -->
+  <section class="testimonials-section py-6" id="testimonials">
+    <div class="container">
+
+      <div class="section-header text-center mb-5">
+        <span class="section-tag">Success Stories</span>
+        <h2 class="section-title mt-2">Loved by Job Seekers<br />Worldwide</h2>
+        <p class="section-subtitle mt-3">Join 250,000+ professionals who landed jobs using ResumeAI.</p>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Testimonial 1 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="testimonial-card glass-card p-4 h-100">
+            <div class="stars mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">"ResumeAI completely transformed my job search. I got 3 interview calls within
+              a week of updating my resume. The AI suggestions were spot-on!"</p>
+            <div class="testimonial-author d-flex align-items-center gap-3 mt-4">
+              <div class="author-avatar" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">S</div>
+              <div>
+                <div class="author-name">Sarah Johnson</div>
+                <div class="author-role">Software Engineer @ Google</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="testimonial-card glass-card p-4 h-100">
+            <div class="stars mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">"The ATS optimizer is a game-changer. I was getting zero callbacks before.
+              After optimizing my resume with ResumeAI, I received 5 offers in one month!"</p>
+            <div class="testimonial-author d-flex align-items-center gap-3 mt-4">
+              <div class="author-avatar" style="background: linear-gradient(135deg, #06b6d4, #0ea5e9);">M</div>
+              <div>
+                <div class="author-name">Marcus Rivera</div>
+                <div class="author-role">Product Manager @ Meta</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="testimonial-card glass-card p-4 h-100">
+            <div class="stars mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <p class="testimonial-text">"As a fresh graduate with no experience, I was lost. ResumeAI helped me
+              highlight my projects and skills beautifully. Landed my first job in 3 weeks!"</p>
+            <div class="testimonial-author d-flex align-items-center gap-3 mt-4">
+              <div class="author-avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">A</div>
+              <div>
+                <div class="author-name">Aisha Patel</div>
+                <div class="author-role">Data Analyst @ Amazon</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================
+       CTA BANNER SECTION
+       Full-width gradient call-to-action
+  ======================================== -->
+  <section class="cta-section py-6">
+    <div class="container">
+      <div class="cta-banner glass-card p-5 text-center">
+        <h2 class="cta-title mb-3">Ready to Land Your Dream Job?</h2>
+        <p class="cta-subtitle mb-4">Start building your AI-powered resume today. It's free, fast, and fabulous.</p>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+          <a href="builder.html" class="btn btn-primary-glow btn-lg px-5">
+            <i class="fa-solid fa-rocket me-2"></i>Start for Free
+          </a>
+          <a href="#" class="btn btn-glass btn-lg px-5">
+            <i class="fa-solid fa-play-circle me-2"></i>Watch Demo
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================
+       FOOTER
+       Links, social icons, copyright
+  ======================================== -->
+  <footer class="footer-section pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 mb-5">
+
+        <!-- Brand Column -->
+        <div class="col-lg-4">
+          <a class="footer-brand d-flex align-items-center gap-2 mb-3 text-decoration-none" href="#home">
+            <div class="brand-icon">
+              <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <span class="brand-text">Resume<span class="brand-accent">AI</span></span>
+          </a>
+          <p class="footer-desc">The smartest way to build a professional resume. Powered by AI, designed for humans.
+          </p>
+          <!-- Social Links -->
+          <div class="social-links d-flex gap-3 mt-4">
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Product Links -->
+        <div class="col-6 col-lg-2 offset-lg-1">
+          <h6 class="footer-heading">Product</h6>
+          <ul class="footer-links">
+            <li><a href="#">Resume Builder</a></li>
+            <li><a href="#">CV Maker</a></li>
+            <li><a href="#">Cover Letter</a></li>
+            <li><a href="#">Templates</a></li>
+            <li><a href="#">ATS Checker</a></li>
+          </ul>
+        </div>
+
+        <!-- Company Links -->
+        <div class="col-6 col-lg-2">
+          <h6 class="footer-heading">Company</h6>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press Kit</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal Links -->
+        <div class="col-6 col-lg-2">
+          <h6 class="footer-heading">Legal</h6>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">GDPR</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom Bar -->
+      <div class="footer-bottom d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 pt-4">
+        <p class="mb-0 footer-copy">© 2026 ResumeAI. All rights reserved. Made with <i
+            class="fa-solid fa-heart text-danger"></i> by the ResumeAI Team.</p>
+        <div class="d-flex gap-3 footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+
+  <!-- Bootstrap 5 JS Bundle (includes Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JavaScript -->
+  <script src="app.js"></script>
+
+</body>
+
+</html>
